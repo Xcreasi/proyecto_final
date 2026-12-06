@@ -1,0 +1,38 @@
+<!-- ===== MODAL: DATOS DE ENTREGA (paso 1 de la compra) ===== -->
+<div id="moon-entrega-overlay" class="moon-auth-overlay" aria-hidden="true"
+     data-user="{{ user.pk }}"
+     data-telefono="{{ user.perfil.telefono }}"
+     data-ciudad="{{ user.perfil.ciudad }}"
+     data-direccion="{{ user.perfil.direccion }}">
+  <section class="moon-auth-modal" role="dialog" aria-modal="true" aria-labelledby="moon-entrega-title">
+    <button type="button" class="moon-auth-close" data-co-close aria-label="Cerrar">✕</button>
+
+    <div class="moon-auth-stage">
+      <span class="moon-auth-kicker">Paso 1 de 2</span>
+      <h2 class="moon-co-title" id="moon-entrega-title">Datos de entrega</h2>
+      <p class="moon-co-sub">Contanos dónde querés recibir tu pedido.</p>
+
+      <form id="moon-entrega-form" class="moon-auth-form" novalidate>
+        <label for="moon-entrega-telefono">Teléfono</label>
+        <input id="moon-entrega-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 11 2345 6789" required>
+
+        <div class="moon-co-row">
+          <div>
+            <label for="moon-entrega-ciudad">Ciudad</label>
+            <input id="moon-entrega-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="40" required>
+          </div>
+          <div>
+            <label for="moon-entrega-distrito">Distrito</label>
+            <input id="moon-entrega-distrito" name="distrito" type="text" autocomplete="address-level3" maxlength="40" required>
+          </div>
+        </div>
+
+        <label for="moon-entrega-direccion">Dirección</label>
+        <input id="moon-entrega-direccion" name="direccion" type="text" autocomplete="street-address" maxlength="80" placeholder="Calle, número, piso/depto" required>
+
+        <button type="submit" class="moon-auth-submit">Continuar al pago</button>
+        <p class="moon-auth-message" id="moon-entrega-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+</div>

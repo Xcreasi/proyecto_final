@@ -1,0 +1,171 @@
+{% extends layout_base %}
+
+{% block title %}Moon Shop - Términos y Condiciones{% endblock title %}
+
+{% block vista %}legal{% endblock %}
+{% block titulo_vista %}Términos y Condiciones{% endblock %}
+
+{% block contenido %}
+<!-- ===== PÁGINA: TÉRMINOS Y CONDICIONES ===== -->
+<style>
+  .moon-legal h2{font-size:22px;font-weight:600;color:#1f1a1a;margin:0 0 14px;letter-spacing:-.01em}
+  .moon-legal h3{font-size:16px;font-weight:600;color:#1f1a1a;margin:20px 0 8px}
+  .moon-legal p,.moon-legal li{font-size:15px;line-height:1.7;color:#4e4444}
+  .moon-legal p+p{margin-top:12px}
+  .moon-legal ul{list-style:disc;padding-left:22px;margin:10px 0}
+  .moon-legal li{margin:6px 0}
+  .moon-legal a.moon-legal-link{color:#1f1a1a;text-decoration:underline;text-underline-offset:3px}
+  .moon-legal a.moon-legal-link:hover{opacity:.7}
+  .moon-legal-toc a{display:block;padding:7px 12px;border-radius:12px;font-size:14px;color:#4e4444;text-decoration:none;transition:background .2s}
+  .moon-legal-toc a:hover{background:#f4dada}
+  .moon-legal-pending{background:#fff3c4;border-radius:6px;padding:0 5px;font-weight:600;color:#5c4a00}
+  .moon-legal section{scroll-margin-top:110px}
+</style>
+<div class="page{% if es_admin %} moon-legal-page{% endif %}" id="terminos">
+<main class="flex-grow pt-[88px] bg-[#f4dada]">
+
+  <!-- Encabezado -->
+  <section class="max-w-[1120px] mx-auto px-5 md:px-10 pt-12 md:pt-16 pb-8">
+    {% if es_admin %}<a class="moon-legal-volver" href="{% url 'administrador:panel' %}"><span class="material-symbols-outlined" style="font-size:18px">arrow_back</span>Volver al panel</a>{% endif %}
+    <span class="uppercase tracking-widest text-[12px] text-[#4e4444]">Legales</span>
+    <h1 class="text-[40px] md:text-[56px] leading-[1.05] tracking-tight text-[#1f1a1a] font-semibold mt-3">Términos y Condiciones</h1>
+    <p class="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#4e4444]">
+      Estas reglas explican cómo funciona la compra en Moon Shop y qué esperamos de cada parte. Leelas con calma: al usar el sitio y comprar con nosotros, las aceptás.
+    </p>
+    <p class="mt-3 text-[13px] text-[#4e4444]">Última actualización: 4 de diciembre de 2026</p>
+  </section>
+
+  <section class="max-w-[1120px] mx-auto px-5 md:px-10 pb-20 grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-8 items-start">
+
+    <!-- Índice -->
+    <aside class="moon-legal-toc lg:sticky lg:top-[108px] bg-white rounded-[24px] p-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+      <p class="px-3 pb-2 pt-1 text-[12px] uppercase tracking-widest text-[#4e4444]">En esta página</p>
+      <a href="#aceptacion">1. Aceptación de uso</a>
+      <a href="#cuenta">2. Tu cuenta</a>
+      <a href="#seguridad-cuenta">3. Seguridad de la cuenta</a>
+      <a href="#stock">4. Disponibilidad de stock</a>
+      <a href="#precios">5. Precios y promociones</a>
+      <a href="#pedidos">6. Pedidos y pago</a>
+      <a href="#envios">7. Envíos y entrega</a>
+      <a href="#cancelacion">8. Cancelaciones y cambios</a>
+      <a href="#uso-adecuado">9. Uso adecuado</a>
+      <a href="#propiedad">10. Propiedad intelectual</a>
+      <a href="#responsabilidad">11. Responsabilidad</a>
+      <a href="#ley">12. Ley aplicable</a>
+      <a href="#contacto">13. Cambios y contacto</a>
+    </aside>
+
+    <!-- Contenido -->
+    <div class="moon-legal space-y-6">
+
+      <section id="aceptacion" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>1. Aceptación de uso</h2>
+        <p>Estos Términos y Condiciones regulan el acceso y el uso del sitio web de <strong>Moon Shop</strong> y las compras que realices a través de él. Al navegar, registrarte o confirmar un pedido, declarás que leíste estos términos y que los aceptás. Si no estás de acuerdo, te pedimos que no uses el sitio.</p>
+        <p>Para registrarte y comprar tenés que ser <strong>mayor de 18 años</strong> y tener capacidad legal para contratar. Si sos menor, solo podés hacerlo con la intervención de tu madre, padre o representante legal.</p>
+        <p>El tratamiento de tus datos personales se rige por nuestra <a class="moon-legal-link" href="{% url 'politica_privacidad' %}">Política de Privacidad</a>, que forma parte de estos términos.</p>
+      </section>
+
+      <section id="cuenta" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>2. Tu cuenta</h2>
+        <p>Podés explorar la tienda sin registrarte, pero para comprar y ver tus pedidos necesitás una cuenta de cliente. Al crearla te comprometés a:</p>
+        <ul>
+          <li>Brindar datos <strong>verdaderos, completos y actualizados</strong> (nombre, correo, teléfono y dirección de entrega).</li>
+          <li>Mantener esos datos al día desde la sección Perfil.</li>
+          <li>Tener una sola cuenta personal.</li>
+        </ul>
+        <p>Podés eliminar tu cuenta cuando quieras desde Perfil. La baja se hace efectiva a los 7 días de confirmarla y, mientras tanto, podés cancelarla.</p>
+      </section>
+
+      <section id="seguridad-cuenta" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>3. Seguridad de la cuenta</h2>
+        <p>Tu cuenta es personal e intransferible. Vos sos responsable de cuidarla:</p>
+        <ul>
+          <li>Elegí una contraseña segura y <strong>no la compartas</strong> con nadie.</li>
+          <li>Cerrá sesión cuando uses un dispositivo compartido o público.</li>
+          <li>Avisanos <strong>de inmediato</strong> a <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a> si sospechás un uso no autorizado de tu cuenta.</li>
+          <li>Las operaciones realizadas con tu usuario y contraseña se consideran hechas por vos, salvo que nos avises el uso indebido y demuestres que no fue tuyo.</li>
+        </ul>
+        <p>Moon Shop nunca te va a pedir tu contraseña por correo, WhatsApp o redes sociales. Podemos suspender o limitar una cuenta ante actividad sospechosa, fraude o incumplimiento de estos términos, avisándote cuando sea posible. El acceso de administración es exclusivo del personal autorizado de Moon Shop.</p>
+      </section>
+
+      <section id="stock" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>4. Disponibilidad de stock</h2>
+        <ul>
+          <li>Los productos se ofrecen <strong>sujetos a disponibilidad</strong>. El stock se maneja por talle y color, y lo que ves en pantalla es el stock disponible en ese momento.</li>
+          <li><strong>Agregar un producto al carrito no lo reserva.</strong> El stock se descuenta recién cuando confirmás el pedido.</li>
+          <li>Si un producto o talle se agota mientras comprás, vas a ver el aviso y podrás elegir otra opción.</li>
+          <li>Si por un error del sistema aceptáramos un pedido de un producto sin stock, te avisaremos a la brevedad y podrás elegir entre esperar la reposición, cambiarlo por otro producto o recibir el <strong>reembolso total</strong> de lo abonado.</li>
+          <li>Las fotos son ilustrativas; los tonos pueden variar levemente según la pantalla.</li>
+        </ul>
+      </section>
+
+      <section id="precios" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>5. Precios y promociones</h2>
+        <ul>
+          <li>Los precios están expresados en <strong>pesos argentinos</strong> y son precios finales para el consumidor, con impuestos incluidos.</li>
+          <li>Los precios pueden cambiar sin previo aviso. <strong>El precio que se aplica es el vigente al momento de confirmar el pedido</strong>; una vez confirmado, no se modifica.</li>
+          <li>Las ofertas y descuentos publicados rigen durante el período indicado o hasta agotar stock, y no son acumulables salvo que se aclare lo contrario.</li>
+          <li>Si detectamos un <strong>error evidente de precio</strong> (por ejemplo, un valor claramente erróneo por una falla de carga), podemos cancelar el pedido afectado y reembolsarte la totalidad de lo pagado, o ofrecerte mantenerlo al precio correcto si lo preferís.</li>
+          <li>El costo de envío, si lo hubiera, se informa antes de que confirmes el pago.</li>
+        </ul>
+      </section>
+
+      <section id="pedidos" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>6. Pedidos y pago</h2>
+        <p>Para comprar, armás tu carrito, completás tus datos de entrega y elegís el método de pago: <strong>tarjeta de débito, tarjeta de crédito o Mercado Pago</strong>. Cada pedido recibe un código y comienza en estado <strong>pendiente</strong>. Luego puede pasar a <strong>enviado</strong> y <strong>entregado</strong>, o quedar <strong>cancelado</strong>. Podés seguir el estado desde Perfil.</p>
+        <p>La confirmación del pedido depende de la acreditación del pago. Si el pago es rechazado o queda pendiente, te lo avisamos en pantalla y podrás reintentarlo con otro método. Los pagos se procesan a través de plataformas de terceros, con sus propios términos.</p>
+      </section>
+
+      <section id="envios" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>7. Envíos y entrega</h2>
+        <p>Enviamos a la dirección que cargues al comprar, por eso es importante que sea correcta y que haya alguien que reciba el pedido. Los plazos de entrega son estimados y pueden variar por la zona, el correo o situaciones ajenas a Moon Shop. Si el envío falla por datos erróneos o por ausencia reiterada del destinatario, podemos coordinar un nuevo envío con el costo que corresponda.</p>
+      </section>
+
+      <section id="cancelacion" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>8. Cancelaciones, cambios y arrepentimiento</h2>
+        <p><strong>Cancelar un pedido:</strong> mientras tu pedido siga <em>pendiente</em> (todavía no se envió), podés cancelarlo desde Perfil. Al cancelar, los productos vuelven a estar disponibles y gestionamos la devolución del dinero por el mismo medio de pago.</p>
+        <p><strong>Derecho de arrepentimiento:</strong> como consumidor/a, tenés derecho a revocar la compra dentro de los <strong>10 días corridos</strong> contados desde la entrega del producto o desde la celebración del contrato, lo que ocurra último (Art. 34 de la Ley 24.240 y Art. 1110 del Código Civil y Comercial). Para ello, escribinos a <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a> con tu código de pedido. El producto debe devolverse sin uso y en buen estado, y no te cobramos costos por ejercer este derecho.</p>
+        <p><strong>Cambios de talle o producto:</strong> consultanos por WhatsApp o correo y te indicamos cómo hacerlo. Un producto con defecto o distinto al pedido se cambia o se reembolsa, sin costo para vos.</p>
+      </section>
+
+      <section id="uso-adecuado" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>9. Uso adecuado del sitio</h2>
+        <p>Te comprometés a usar el sitio de buena fe. Está prohibido, entre otras cosas:</p>
+        <ul>
+          <li>Intentar acceder sin autorización a cuentas ajenas, al panel de administración o a los sistemas del sitio.</li>
+          <li>Cargar datos falsos o usar medios de pago que no te pertenecen.</li>
+          <li>Usar programas automáticos para extraer datos, saturar el sitio o alterar su funcionamiento.</li>
+          <li>Hacer pedidos con intención de reventa masiva sin acuerdo previo, o cualquier uso contrario a la ley.</li>
+        </ul>
+      </section>
+
+      <section id="propiedad" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>10. Propiedad intelectual</h2>
+        <p>La marca Moon Shop, el logo, los textos, las fotografías, los diseños y el código del sitio pertenecen a Moon Shop o a sus licenciantes y están protegidos por la ley. No podés copiarlos, reproducirlos ni usarlos con fines comerciales sin nuestra autorización previa por escrito.</p>
+      </section>
+
+      <section id="responsabilidad" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>11. Responsabilidad</h2>
+        <p>Hacemos lo posible para que el sitio funcione sin interrupciones, pero puede haber cortes por mantenimiento, fallas técnicas o causas ajenas a nuestro control. Moon Shop no responde por daños derivados de esas interrupciones, de un uso indebido de tu cuenta por no haber cuidado tus credenciales, ni de demoras atribuibles a terceros (medios de pago o correos), en la medida permitida por la ley.</p>
+        <p>Nada de lo dispuesto en estos términos limita los derechos que te reconocen las normas de defensa del consumidor.</p>
+      </section>
+
+      <section id="ley" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>12. Ley aplicable y jurisdicción</h2>
+        <p>Estos términos se rigen por las leyes de la República Argentina, en especial la Ley 24.240 de Defensa del Consumidor, el Código Civil y Comercial de la Nación y la Ley 25.326 de Protección de los Datos Personales. Ante cualquier controversia, como consumidor/a podés optar por los tribunales competentes de tu domicilio o del lugar de celebración del contrato.</p>
+        <p>También podés presentar tu reclamo ante la Dirección de Defensa del Consumidor de tu jurisdicción.</p>
+        <p>Datos del proveedor: <span class="moon-legal-pending">Moon Shop --- Proyecto académico, sin CUIT; direccion de ejemplo: Belgrano 141, B1708 Morón, Provincia de Buenos Aires (la del mapa); número de registro: en trámite.</span></p>
+      </section>
+
+      <section id="contacto" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>13. Cambios y contacto</h2>
+        <p>Podemos modificar estos términos en cualquier momento. La versión vigente es la publicada en esta página, con su fecha de actualización. Los cambios no afectan a los pedidos ya confirmados.</p>
+        <p>Si tenés dudas, escribinos a <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a> o por WhatsApp (ejemplo: +54 11 5555 0412; lunes a viernes de 10 a 19 h, sábados de 10 a 15 h).</p>
+        <p class="pt-2">Ver también: <a class="moon-legal-link" href="{% url 'politica_privacidad' %}">Política de Privacidad</a></p>
+      </section>
+
+    </div>
+  </section>
+</main>
+</div>
+{% endblock contenido %}

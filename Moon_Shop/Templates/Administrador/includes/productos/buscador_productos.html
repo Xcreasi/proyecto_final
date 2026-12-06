@@ -1,0 +1,6 @@
+    <form class="relative mb-space-sm" id="productSearchForm" method="get">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant"><span class="material-symbols-outlined text-lg">search</span></div>
+      <input class="w-full h-10 pl-9 pr-3 rounded-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md shadow-sm outline-none focus:bg-surface-container-lowest transition-all" id="productSearchInput" name="q" placeholder="Buscar por prenda, SKU o tela..." type="search" value="{{ busqueda }}"/>
+      <input name="estado" type="hidden" value="{{ estado_seleccionado }}"/>
+      <input name="categoria" type="hidden" value="{{ categoria_seleccionada }}"/>
+    </form>

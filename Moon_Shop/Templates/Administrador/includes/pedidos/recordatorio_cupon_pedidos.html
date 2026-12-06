@@ -1,0 +1,75 @@
+{% if recovery_action == "recordatorio" %}
+<button class="flex-1 min-h-[36px] py-1 px-3 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm flex items-center justify-center gap-1 hover:bg-surface-container transition-all" data-on-click="openRecoveryModal" data-arg="recordatorio" data-recovery-name="{{ recovery_name }}" type="button">
+<span class="material-symbols-outlined text-base">forward_to_inbox</span>
+<span>Enviar Recordatorio</span>
+</button>
+{% elif recovery_action == "descuento" %}
+<button class="w-full min-h-[36px] py-1 px-3 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm transition-all" data-on-click="openRecoveryModal" data-arg="descuento" data-recovery-name="{{ recovery_name }}" type="button">
+<span class="material-symbols-outlined text-base">percent</span>
+<span>Enviar Cupón Recuperación (-10%)</span>
+</button>
+{% endif %}
+{% if recovery_modal %}
+<!-- ===== Modal: recuperar pedido no concretado (recordatorio o descuento) ===== -->
+<div aria-hidden="true" aria-labelledby="recoveryTitle" aria-modal="true" class="admin-modal" data-arg="recovery-modal" data-on-click="backdropClose" id="recovery-modal" role="dialog">
+<div class="admin-modal-card flex flex-col gap-space-sm">
+<div>
+<div class="admin-modal-title" id="recoveryTitle">Recuperar pedido</div>
+<p class="admin-modal-subtitle" id="recoverySubtitle"></p>
+</div>
+<div class="bg-surface-container-high/70 p-1 rounded-full flex items-center shadow-inner">
+<button class="flex-1 min-h-[38px] rounded-full flex items-center justify-center gap-1.5 font-label-md text-label-md transition-all bg-surface-container-lowest text-primary font-bold shadow-sm" data-recovery-mode="recordatorio" data-on-click="setRecoveryMode" data-arg="recordatorio" type="button">
+<span class="material-symbols-outlined text-base">forward_to_inbox</span>
+<span>Recordatorio</span>
+</button>
+<button class="flex-1 min-h-[38px] rounded-full flex items-center justify-center gap-1.5 font-label-md text-label-md transition-all text-on-surface-variant hover:text-primary" data-recovery-mode="descuento" data-on-click="setRecoveryMode" data-arg="descuento" type="button">
+<span class="material-symbols-outlined text-base">percent</span>
+<span>Descuento</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-xs" data-recovery-panel="recordatorio">
+<label class="text-sm font-semibold text-primary" for="recoveryMessage">Mensaje para el cliente</label>
+<textarea class="admin-field" id="recoveryMessage" maxlength="300" rows="5"></textarea>
+<div class="flex items-center justify-between">
+<span class="text-xs text-secondary" id="recoveryMessageCount"></span>
+<button class="admin-btn-secondary" data-on-click="resetRecoveryMessage" style="padding:6px 12px;font-size:12px" type="button">Restaurar mensaje</button>
+</div>
+</div>
+<div class="hidden flex-col gap-space-sm" data-recovery-panel="descuento">
+<div class="flex flex-col gap-space-xs">
+<span class="text-sm font-semibold text-primary">Porcentaje de descuento</span>
+<div class="flex items-center gap-1.5 bg-surface-container-high/50 p-1 rounded-full self-start">
+<button aria-label="Bajar descuento" class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary active:scale-95 transition-all" data-on-click="stepRecoveryDiscount" data-arg="-1" type="button"><span class="material-symbols-outlined text-sm font-bold">remove</span></button>
+<input aria-label="Porcentaje de descuento" class="recovery-pct w-10 text-center bg-transparent font-label-lg text-label-lg text-primary font-bold outline-none" id="recoveryDiscount" max="100" min="1" step="1" type="number" value="10"/>
+<span class="font-label-sm text-label-sm text-secondary pr-1">%</span>
+<button aria-label="Subir descuento" class="w-7 h-7 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary active:scale-95 transition-all" data-on-click="stepRecoveryDiscount" data-arg="1" type="button"><span class="material-symbols-outlined text-sm font-bold">add</span></button>
+</div>
+<p class="admin-modal-subtitle">Viene en 10%. Podés subirlo o bajarlo antes de enviar.</p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="text-sm font-semibold text-primary">Aplicar a</span>
+<div class="bg-surface-container-high/70 p-1 rounded-full flex items-center shadow-inner">
+<button class="flex-1 min-h-[38px] rounded-full flex items-center justify-center gap-1.5 font-label-md text-label-md transition-all bg-surface-container-lowest text-primary font-bold shadow-sm" data-recovery-scope="all" data-on-click="setRecoveryScope" data-arg="all" type="button">
+<span class="material-symbols-outlined text-base">shopping_bag</span>
+<span>Todo el pedido</span>
+</button>
+<button class="flex-1 min-h-[38px] rounded-full flex items-center justify-center gap-1.5 font-label-md text-label-md transition-all text-on-surface-variant hover:text-primary" data-recovery-scope="custom" data-on-click="setRecoveryScope" data-arg="custom" type="button">
+<span class="material-symbols-outlined text-base">style</span>
+<span>Productos o categorías</span>
+</button>
+</div>
+</div>
+<div class="hidden flex-col" id="recoveryPickerWrap">
+<div class="flex items-center justify-between mb-1"><span class="text-sm font-semibold text-primary">Productos incluidos</span><span class="text-xs text-secondary" id="recoveryPickCount"></span></div>
+<div class="banner-bulk"><button class="admin-btn-secondary" data-on-click="recoveryPick" data-arg="all" type="button">Todos</button><button class="admin-btn-secondary" data-on-click="recoveryPick" data-arg="none" type="button">Ninguno</button></div>
+<div class="banner-picker" id="recoveryPicker"></div>
+<p class="admin-modal-subtitle mt-1">Marcá una categoría para incluirla completa o elegí productos sueltos.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-1">
+<button class="admin-btn-secondary flex-1" data-arg="recovery-modal" data-on-click="closeAdminModal" type="button">Cancelar</button>
+<button class="admin-btn-primary flex-1" data-on-click="sendRecovery" id="recoverySend" type="button">Enviar recordatorio</button>
+</div>
+</div>
+</div>
+{% endif %}

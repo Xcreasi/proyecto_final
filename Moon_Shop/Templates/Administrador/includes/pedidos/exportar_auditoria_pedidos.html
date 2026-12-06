@@ -1,0 +1,46 @@
+{% if exportar_trigger %}
+<button class="min-h-[40px] px-space-sm py-1.5 rounded-full bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-all" data-on-click="openModal" data-arg="exportModal">
+<span class="material-symbols-outlined text-base">ios_share</span>
+<span>Exportar</span>
+</button>
+{% endif %}
+{% if exportar_modal %}
+<div class="fixed inset-0 z-50 items-end justify-center bg-primary/40 backdrop-blur-sm hidden p-margin-mobile" id="exportModal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-space-md flex flex-col gap-space-sm shadow-2xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">file_download</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Exportar Auditoría</span>
+</div>
+<button class="p-1 rounded-full hover:bg-surface-container text-secondary" data-on-click="closeModal" data-arg="exportModal">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Genera un informe consolidado con métricas, desglose de ventas e ítems no completados.</p>
+<div class="flex flex-col gap-space-xs py-1">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+<input checked="" class="accent-primary" name="format" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Formato Excel (.xlsx)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tablas dinámicas y conciliación bancaria</span>
+</div>
+</label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+<input class="accent-primary" name="format" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-bold">Documento PDF (.pdf)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Resumen ejecutivo con gráficos de ingresos</span>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-space-xs pt-2">
+<button class="flex-1 min-h-[40px] rounded-lg bg-surface-container text-primary font-label-md text-label-md" data-on-click="closeModal" data-arg="exportModal">
+          Cancelar
+        </button>
+<button class="flex-1 min-h-[40px] rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm" data-on-click="exportReport">
+          Descargar Reporte
+        </button>
+</div>
+</div>
+</div>
+{% endif %}

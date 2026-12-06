@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Moon Shop — Consola de Administración</title>
+<link rel="icon" type="image/x-icon" href="{% static 'Administrador/img/favico.ico' %}">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="{% static 'Administrador/script.js' %}?v=2"></script>
+<link rel="stylesheet" href="{% static 'Administrador/styles.css' %}?v=4">
+</head>
+<body class="text-on-surface antialiased flex flex-col min-h-screen" data-view="{% block vista %}bienvenida{% endblock %}" data-url-bienvenida="{% url 'administrador:panel' %}" data-url-usuarios="{% url 'administrador:usuarios' %}" data-url-productos="{% url 'administrador:productos' %}" data-url-pedidos="{% url 'administrador:pedidos' %}" data-url-consultas="{% url 'administrador:consultas' %}" data-url-user-create="{% url 'administrador:usuario_crear' %}" data-url-user-delete-template="{% url 'administrador:usuario_eliminar' 0 %}" data-url-banner-create="{% url 'administrador:banner_crear' %}" data-url-banner-edit-template="{% url 'administrador:banner_editar' 0 %}" data-url-banner-delete-template="{% url 'administrador:banner_eliminar' 0 %}">
+<form id="csrf-token-form" hidden>{% csrf_token %}</form>
+<!-- ===== Encabezado y navegación ===== -->
+<header class="fixed top-0 w-full z-50 pt-safe backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-28 flex flex-col justify-between px-margin-mobile pt-space-xs pb-space-xs"><div class="flex items-center justify-between w-full h-12"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-lg">nightlight</span></div>
+<div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">Moon Shop</span><span class="px-1.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm">Admin</span></div><span class="font-label-sm text-label-sm text-on-surface-variant" id="view-title">{% block titulo_vista %}Inicio{% endblock %}</span></div></div>
+<div class="flex items-center"><button class="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-secondary-container/40 text-primary transition-all" data-on-click="openModal" data-arg="admin-account-modal" type="button"><span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-sm">person</span></span><div class="flex flex-col text-left"><span class="font-label-md text-xs font-bold text-primary tracking-tight leading-tight">{{ request.user.get_full_name|default:request.user.username }}</span><span class="text-[9px] text-on-surface-variant font-medium leading-tight">Sesión Activa</span></div><span class="material-symbols-outlined text-sm text-secondary">expand_more</span></button>
+</div></div>
+<div class="flex items-center justify-center w-full"><nav class="flex items-center justify-center sm:gap-6 w-full py-1 gap-2"><a {% if request.resolver_match.url_name == 'panel' %}aria-current="page" {% endif %}class="nav-tab-link relative py-1 px-1.5 text-[10px] uppercase tracking-wider {% if request.resolver_match.url_name == 'panel' %}hover:text-primary transition-colors group whitespace-nowrap font-bold text-primary{% else %}font-semibold text-on-surface-variant hover:text-primary transition-colors group whitespace-nowrap{% endif %}" href="{% url 'administrador:panel' %}"><span>INICIO</span><span class="absolute bottom-0 left-1/2 {% if request.resolver_match.url_name == 'panel' %}h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full w-full{% else %}w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full{% endif %}"></span></a><a {% if request.resolver_match.url_name == 'usuarios' or request.resolver_match.url_name == 'usuario_detalle' %}aria-current="page" {% endif %}class="nav-tab-link relative py-1 px-1.5 text-[10px] uppercase tracking-wider {% if request.resolver_match.url_name == 'usuarios' or request.resolver_match.url_name == 'usuario_detalle' %}hover:text-primary transition-colors group whitespace-nowrap font-bold text-primary{% else %}font-semibold text-on-surface-variant hover:text-primary transition-colors group whitespace-nowrap{% endif %}" href="{% url 'administrador:usuarios' %}"><span>USUARIOS</span><span class="absolute bottom-0 left-1/2 {% if request.resolver_match.url_name == 'usuarios' or request.resolver_match.url_name == 'usuario_detalle' %}h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full w-full{% else %}w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full{% endif %}"></span></a><a {% if request.resolver_match.url_name == 'productos' %}aria-current="page" {% endif %}class="nav-tab-link relative py-1 px-1.5 text-[10px] uppercase tracking-wider {% if request.resolver_match.url_name == 'productos' %}hover:text-primary transition-colors group whitespace-nowrap font-bold text-primary{% else %}font-semibold text-on-surface-variant hover:text-primary transition-colors group whitespace-nowrap{% endif %}" href="{% url 'administrador:productos' %}"><span>PRODUCTOS</span><span class="absolute bottom-0 left-1/2 {% if request.resolver_match.url_name == 'productos' %}h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full w-full{% else %}w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full{% endif %}"></span></a><a {% if request.resolver_match.url_name == 'pedidos' %}aria-current="page" {% endif %}class="nav-tab-link relative py-1 px-1.5 text-[10px] uppercase tracking-wider {% if request.resolver_match.url_name == 'pedidos' %}hover:text-primary transition-colors group whitespace-nowrap font-bold text-primary{% else %}font-semibold text-on-surface-variant hover:text-primary transition-colors group whitespace-nowrap{% endif %}" href="{% url 'administrador:pedidos' %}"><span>PEDIDOS</span><span class="absolute bottom-0 left-1/2 {% if request.resolver_match.url_name == 'pedidos' %}h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full w-full{% else %}w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full{% endif %}"></span></a><a {% if request.resolver_match.url_name == 'consultas' %}aria-current="page" {% endif %}class="nav-tab-link relative py-1 px-1.5 text-[10px] uppercase tracking-wider {% if request.resolver_match.url_name == 'consultas' %}hover:text-primary transition-colors group whitespace-nowrap font-bold text-primary{% else %}font-semibold text-on-surface-variant hover:text-primary transition-colors group whitespace-nowrap{% endif %}" href="{% url 'administrador:consultas' %}"><span>CONSULTAS</span><span class="absolute bottom-0 left-1/2 {% if request.resolver_match.url_name == 'consultas' %}h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full w-full{% else %}w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full{% endif %}"></span></a></nav></div></div></header>
+
+<!-- ===== Modales de cuenta y autenticación ===== -->
+{% include 'Administrador/includes/modals/menu_cuenta_admin.html' %}
+<div aria-hidden="true" class="admin-modal" id="auth-modal" data-on-click="backdropClose" data-arg="auth-modal">
+<div class="auth-card">
+<button aria-label="Cerrar" class="auth-close" data-on-click="closeAdminModal" data-arg="auth-modal" type="button"><span class="material-symbols-outlined">close</span></button>
+{% include 'Administrador/includes/modals/elegir_rol_sesion.html' %}
+{% include 'Cliente/includes/modals/iniciar_sesion_cliente.html' %}
+{% include 'Cliente/includes/modals/registrar_cliente.html' %}
+{% include 'Administrador/includes/modals/iniciar_sesion_admin.html' %}
+</div>
+</div>
+{% include 'Administrador/includes/modals/confirmar_cierre_sesion.html' %}
+<!-- ===== Contenido principal: una sección por vista ===== -->
+<main class="flex-1 flex flex-col relative w-full pt-28">
+{% block contenido %}
+<!-- ===== Vista: Bienvenida ===== -->
+<section class="flex flex-col w-full" id="view-bienvenida">
+<div class="px-margin-mobile pt-space-md flex flex-col gap-space-lg max-w-xl mx-auto w-full pb-space-lg">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04),0_1px_3px_-1px_rgba(248,220,216,0.5)] welcome-card">
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-secondary-container/40 blur-2xl pointer-events-none"></div>
+<div class="relative flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-base">arrow_back_ios_new</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Boutique Console</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight font-bold">
+          ¡Te damos la bienvenida a la consola de administración de Moon Shop!
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Desde este panel centralizado tendrás el control integral de tu tienda online de moda, optimizando cada detalle de la experiencia de compra de tus clientes.
+        </p>
+<div class="pt-space-xs flex items-center gap-space-sm text-secondary">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Boutique en línea operativa y sincronizada</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Métricas en Tiempo Real</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hoy</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col justify-between min-h-[110px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ventas de hoy</span>
+<span class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">payments</span>
+</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold block">${{ ventas_hoy|floatformat:0 }}</span>
+<span class="font-label-sm text-label-sm text-secondary mt-0.5 inline-block">Total de pedidos registrados hoy</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col justify-between min-h-[110px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Usuarios Activos</span>
+<span class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">group</span>
+</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold block">{{ usuarios_activos }}</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-xs text-emerald-600">arrow_upward</span>
+<span class="font-label-sm text-label-sm text-secondary">{{ carritos_activos }} carritos con artículos</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col justify-between min-h-[110px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pedidos Pendientes</span>
+<span class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-sm">hourglass_top</span>
+</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold block">{{ pedidos_pendientes }}</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed inline-block mt-0.5">
+              Preparando
+            </span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col justify-between min-h-[110px]">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stock Bajo</span>
+<span class="w-7 h-7 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-sm">inventory</span>
+</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold block">{{ productos_stock_bajo }} productos</span>
+<span class="font-label-sm text-label-sm text-error mt-0.5 inline-block font-medium">Con stock bajo</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary px-space-xs">Banners Promocionales</span>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col gap-space-sm hover:shadow-[0_8px_20px_-4px_rgba(30,41,59,0.06)] transition-shadow">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-xl">campaign</span>
+</div>
+<div class="flex flex-col gap-0.5 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Gestión de Banners</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">Promociones</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+                Creá y editá los banners de la tienda, elegí los productos que incluyen y aplicales un descuento opcional.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-secondary">check_circle</span>
+<span class="font-label-sm text-label-sm text-secondary" id="bannerCount"></span>
+</div>
+<button aria-label="Administrar banners" class="min-h-[38px] px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-transform welcome-motion" data-on-click="openBannerManager" type="button">
+<span>Administrar banners</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary px-space-xs">Módulos de Gestión</span>
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col gap-space-sm hover:shadow-[0_8px_20px_-4px_rgba(30,41,59,0.06)] transition-shadow">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-xl">person_search</span>
+</div>
+<div class="flex flex-col gap-0.5 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Gestión de Usuarios</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-secondary">Perfiles &amp; Cuentas</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+                Registra nuevos perfiles, administra cuentas activas, supervisa los carritos de compra en tiempo real y gestiona permisos con total seguridad.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-1.5 overflow-hidden">
+</div>
+<span class="font-label-sm text-label-sm text-secondary">{{ total_clientes }} clientes registrados</span>
+</div>
+<a class="min-h-[38px] px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-transform welcome-motion" href="{% url 'administrador:usuarios' %}">
+<span>Administrar</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col gap-space-sm hover:shadow-[0_8px_20px_-4px_rgba(30,41,59,0.06)] transition-shadow">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-xl">styler</span>
+</div>
+<div class="flex flex-col gap-0.5 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Catálogo y Categorías</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">Colecciones</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+                Organiza tus colecciones, añade o edita prendas con especificaciones completas (talles, colores, materiales) y controla el inventario disponible.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-secondary">check_circle</span>
+<span class="font-label-sm text-label-sm text-secondary">{{ total_productos }} prendas publicadas</span>
+</div>
+<a class="min-h-[38px] px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-transform welcome-motion" href="{% url 'administrador:productos' %}">
+<span>Ver Catálogo</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_8px_-2px_rgba(30,41,59,0.04)] flex flex-col gap-space-sm hover:shadow-[0_8px_20px_-4px_rgba(30,41,59,0.06)] transition-shadow">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+</div>
+<div class="flex flex-col gap-0.5 flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Registro de Pedidos</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-secondary">Despachos</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+                Da seguimiento exhaustivo a las ventas completadas con fecha, desglose de artículos, monto total y método de pago, además de monitorear transacciones pendientes o canceladas.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary">{% if ultimo_pedido %}Último pedido: {{ ultimo_pedido.fecha|date:"d/m/Y H:i" }}{% else %}Sin pedidos registrados{% endif %}</span>
+</div>
+<a class="min-h-[38px] px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-transform welcome-motion" href="{% url 'administrador:pedidos' %}">
+<span>Gestionar</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-lg">bolt</span>
+<span class="font-label-md text-label-md text-primary font-bold">Acciones Inmediatas</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Atajos de consola</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="min-h-[44px] px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-base">add_box</span>
+<span>Añadir Producto</span>
+</button>
+<button class="min-h-[44px] px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-base">person_add</span>
+<span>Crear Usuario</span>
+</button>
+<button class="min-h-[44px] px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-base">local_shipping</span>
+<span>Despachar Lote</span>
+</button>
+<button class="min-h-[44px] px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:bg-surface-container transition-all" type="button">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Descargar Reporte</span>
+</button>
+</div>
+</div>
+
+</div>
+</section>
+{% endblock %}
+</main>
+<!-- ===== Aviso temporal (toast) ===== -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-label-md font-label-md pointer-events-none opacity-0 transition-opacity duration-300 z-[90]" id="toast">
+<span class="material-symbols-outlined text-sm text-secondary-fixed">check_circle</span>
+<span id="toast-text">Cambios guardados con éxito</span>
+</div>
+<!-- ===== Modales de formularios y acciones ===== -->
+{% include 'Administrador/includes/modals/gestionar_banners.html' %}
+{% include 'Administrador/includes/modals/confirmar_eliminacion_banner.html' %}
+{% include 'Administrador/includes/modals/detalle_acciones_pedido.html' %}
+{{ banner_catalog|json_script:"banner-catalog-data" }}
+{{ banner_data|json_script:"banner-data" }}
+<form hidden id="csrf-token-form">{% csrf_token %}</form>
+<!-- ===== Pie de página ===== -->
+<footer class="w-full mt-12 pt-8 pb-10 px-margin-mobile border-t border-secondary-container/80 flex flex-col items-center justify-center gap-5 text-center"><div class="flex items-center gap-2 text-primary"><div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-sm">nightlight</span></div><span class="font-headline-sm text-sm tracking-tight font-bold">Moon Shop</span><span class="text-xs text-on-surface-variant font-medium">— Boutique Admin</span></div>
+<div class="flex flex-col items-center justify-center gap-2.5 max-w-sm mx-auto"><div class="flex items-center justify-center gap-4"><a class="relative py-1 text-xs tracking-wider uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 group font-semibold flex items-center gap-1.5" href="{% url 'terminos_condiciones' %}"><span class="material-symbols-outlined text-sm">description</span><span>Términos de Servicio</span><span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full"></span></a></div>
+<div class="flex items-center justify-center gap-4"><a class="relative py-1 text-xs tracking-wider uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 group font-semibold flex items-center gap-1.5" href="{% url 'politica_privacidad' %}"><span class="material-symbols-outlined text-sm">shield</span><span>Política de Privacidad</span><span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary -translate-x-1/2 transition-all duration-300 group-hover:w-full"></span></a></div></div>
+<div class="flex flex-col items-center gap-0.5 pt-3 border-t border-secondary-container/60 w-full max-w-xs mx-auto"><p class="text-body-sm text-[11px] text-on-surface-variant/70 font-medium">© 2026 Moon Shop Boutique — Consola de Administración</p><p class="text-body-sm text-[10px] text-on-surface-variant/60">Todos los derechos reservados</p></div></footer>
+
+</body>
+</html>

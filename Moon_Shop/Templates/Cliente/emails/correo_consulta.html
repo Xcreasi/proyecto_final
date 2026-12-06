@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Nueva consulta en Moon Shop</title>
+</head>
+<!-- Correo del administrador. Contexto: consulta (ConsultaContacto) y url_panel (opcional).
+     Todo con tablas y estilos en línea para que se vea igual en Gmail, Outlook y el celular. -->
+<body style="margin:0;padding:0;background-color:#f4dada;">
+  <!-- Texto de vista previa en la bandeja de entrada -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#f4dada;">
+    {{ consulta.nombre }} te escribió desde el formulario de contacto de Moon Shop.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4dada;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:16px;overflow:hidden;">
+
+          <!-- Encabezado -->
+          <tr>
+            <td style="background-color:#9d5f6c;padding:26px 32px;">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f4dada;">Moon Shop</p>
+              <h1 style="margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.25;color:#ffffff;font-weight:700;">Nueva consulta de un cliente</h1>
+            </td>
+          </tr>
+
+          <!-- Introducción -->
+          <tr>
+            <td style="padding:26px 32px 8px;">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#4e4444;">
+                Recibiste una nueva consulta desde el formulario de contacto de la tienda. Estos son los datos:
+              </p>
+            </td>
+          </tr>
+
+          <!-- Tabla de datos -->
+          <tr>
+            <td style="padding:12px 32px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #ecd2d4;border-radius:10px;border-collapse:separate;border-spacing:0;">
+                <tr>
+                  <td width="32%" valign="top" style="padding:13px 16px;background-color:#fbefef;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7f6266;">N.º de consulta</td>
+                  <td valign="top" style="padding:13px 16px;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#4e4444;">#{{ consulta.pk }}</td>
+                </tr>
+                <tr>
+                  <td width="32%" valign="top" style="padding:13px 16px;background-color:#fbefef;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7f6266;">Nombre</td>
+                  <td valign="top" style="padding:13px 16px;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#4e4444;">{{ consulta.nombre }}</td>
+                </tr>
+                <tr>
+                  <td width="32%" valign="top" style="padding:13px 16px;background-color:#fbefef;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7f6266;">Correo</td>
+                  <td valign="top" style="padding:13px 16px;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#4e4444;">
+                    <a href="mailto:{{ consulta.email }}" style="color:#9d5f6c;text-decoration:underline;">{{ consulta.email }}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td width="32%" valign="top" style="padding:13px 16px;background-color:#fbefef;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7f6266;">Fecha y hora</td>
+                  <td valign="top" style="padding:13px 16px;border-bottom:1px solid #ecd2d4;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#4e4444;">{{ consulta.fecha|date:"d/m/Y" }} · {{ consulta.fecha|date:"H:i" }} hs</td>
+                </tr>
+                <tr>
+                  <td width="32%" valign="top" style="padding:13px 16px;background-color:#fbefef;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7f6266;">Consulta</td>
+                  <td valign="top" style="padding:13px 16px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#4e4444;">{{ consulta.mensaje|linebreaksbr }}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Botones -->
+          <tr>
+            <td align="center" style="padding:22px 32px 30px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" style="border-radius:10px;background-color:#9d5f6c;">
+                    <a href="mailto:{{ consulta.email }}?subject=Re:%20Tu%20consulta%20en%20Moon%20Shop" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ffffff;text-decoration:none;">Responder a {{ consulta.nombre }}</a>
+                  </td>
+                </tr>
+              </table>
+              {% if url_panel %}
+              <p style="margin:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7f6266;">
+                También podés verla en el <a href="{{ url_panel }}" style="color:#9d5f6c;text-decoration:underline;">panel de administración</a>, en la pestaña Consultas.
+              </p>
+              {% endif %}
+            </td>
+          </tr>
+
+          <!-- Pie -->
+          <tr>
+            <td style="background-color:#fbefef;padding:18px 32px;border-top:1px solid #ecd2d4;">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#7f6266;text-align:center;">
+                Este correo se generó automáticamente desde el formulario de contacto de Moon Shop.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

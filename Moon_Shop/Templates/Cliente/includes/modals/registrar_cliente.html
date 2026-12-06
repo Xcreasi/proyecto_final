@@ -1,0 +1,31 @@
+{% if mostrar_mensajes %}
+<button type="button" class="moon-auth-back" id="moon-register-back">
+  <span class="material-symbols-outlined">arrow_back</span> Volver
+</button>
+<span class="moon-auth-kicker">Cliente</span>
+<h2>Crear cuenta</h2>
+<p>Completá tus datos para registrarte en Moon Shop.</p>
+
+<form id="moon-register-form" class="moon-auth-form" novalidate>
+  <label for="moon-register-username">Nombre de la cuenta</label>
+  <input id="moon-register-username" name="username" type="text" autocomplete="username" required>
+  <label for="moon-register-email">Correo electrónico</label>
+  <input id="moon-register-email" name="email" type="email" autocomplete="email" required>
+  <label for="moon-register-password">Contraseña</label>
+  <input id="moon-register-password" name="password" type="password" autocomplete="new-password" required>
+  <label for="moon-register-password2">Repetir contraseña</label>
+  <input id="moon-register-password2" name="password2" type="password" autocomplete="new-password" required>
+  <button type="submit" class="moon-auth-submit">Crear cuenta</button>
+  <p class="moon-auth-message" id="moon-register-message" role="status"></p>
+</form>
+{% else %}
+<form class="auth-step" data-auth-step="crear" data-on-submit="submitAuth" data-arg="crear">
+<button class="auth-back" type="button" data-on-click="authStep" data-arg="cliente"><span class="material-symbols-outlined">arrow_back</span>Volver</button>
+<div class="auth-eyebrow">Cliente</div><h2 class="auth-title">Crear cuenta</h2><p class="auth-sub">Completá tus datos para registrarte en Moon Shop.</p>
+<label class="auth-label" for="auth-crear-name">Nombre de la cuenta</label><input class="auth-input" id="auth-crear-name" name="name" type="text" autocomplete="username" required >
+<label class="auth-label" for="auth-crear-email">Correo electrónico</label><input class="auth-input" id="auth-crear-email" name="email" type="email" autocomplete="email" required >
+<label class="auth-label" for="auth-crear-password">Contraseña</label><input class="auth-input" id="auth-crear-password" name="password" type="password" autocomplete="new-password" required minlength="6">
+<label class="auth-label" for="auth-crear-repeat">Repetir contraseña</label><input class="auth-input" id="auth-crear-repeat" name="repeat" type="password" autocomplete="new-password" required minlength="6">
+<button class="auth-submit" type="submit">Crear cuenta</button>
+</form>
+{% endif %}
