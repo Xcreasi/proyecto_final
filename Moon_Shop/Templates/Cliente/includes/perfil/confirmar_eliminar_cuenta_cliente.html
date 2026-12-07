@@ -1,0 +1,17 @@
+<!-- ===== MODAL: CONFIRMAR ELIMINACIÓN DE CUENTA (se elimina a los 7 días) ===== -->
+<div id="delete-account-modal" class="moon-auth-overlay" aria-hidden="true">
+  <section class="moon-auth-modal moon-confirm-card" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+    <div class="moon-confirm-icon is-danger"><span class="material-symbols-outlined">delete_forever</span></div>
+    <h2 class="moon-confirm-title" id="delete-account-title">¿Eliminar tu cuenta?</h2>
+    <p class="moon-confirm-text">Esta acción borrará tu cuenta, tus datos y tu historial de pedidos.</p>
+    <div class="moon-confirm-note">
+      <span class="material-symbols-outlined">schedule</span>
+      <p>Tu cuenta se eliminará <strong>7 días después de confirmar</strong>. Durante ese tiempo podés cancelar la eliminación desde tu perfil y no perderás nada.</p>
+    </div>
+    <p class="moon-auth-message" id="delete-account-message" role="status"></p>
+    <div class="moon-confirm-actions">
+      <button type="button" class="moon-btn-secondary" data-close-modal="delete-account-modal">Cancelar</button>
+      <button type="button" class="moon-btn-danger" id="delete-account-btn">Sí, eliminar mi cuenta</button>
+    </div>
+  </section>
+</div>

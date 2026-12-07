@@ -1,0 +1,153 @@
+{% extends "Administrador/panel.html" %}
+{% block vista %}usuario-detalle{% endblock %}
+{% block titulo_vista %}Cuenta de cliente{% endblock %}
+{% block contenido %}
+<!-- ===== Vista: Datos de la cuenta de un cliente =====
+     Contexto esperado: cliente, perfil, pedidos (con detalles), consultas (mensajes que envió,
+     buscados por su correo, con las respuestas que recibió), items_carrito, total_carrito, intentos, gasto_total y cantidad_respuestas. -->
+<section class="flex flex-col w-full px-margin-mobile pb-28" id="view-usuario-detalle">
+  <div class="flex items-center justify-between py-space-sm">
+    <a class="admin-btn-secondary flex items-center gap-1 text-sm" href="{% url 'administrador:usuarios' %}"><span class="material-symbols-outlined text-base">arrow_back</span>Volver a usuarios</a>
+  </div>
+
+  <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-full bg-[#f7dce6] text-[#884563] flex items-center justify-center font-bold shrink-0">{{ cliente.first_name|default:cliente.username|first|upper }}</div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline-sm text-headline-sm text-primary font-bold truncate">{{ cliente.get_full_name|default:cliente.username }}</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant font-mono">#{{ cliente.pk }}</span>
+          </div>
+          <span class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ cliente.email|default:"Sin correo registrado" }}</span>
+          <span class="font-body-sm text-body-sm text-outline mt-0.5">Registrada: {{ cliente.date_joined|date:"d/m/Y" }}</span>
+        </div>
+      </div>
+      {% if perfil.esta_activo %}
+      <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold shrink-0">Activa</span>
+      {% else %}
+      <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant shrink-0">Inactiva</span>
+      {% endif %}
+    </div>
+    {% if perfil.eliminacion_pendiente %}
+    <p class="rp-flash rp-flash-error" role="status">Esta cuenta se elimina el {{ perfil.eliminacion_programada|date:"d/m/Y" }} (en {{ perfil.dias_restantes }} día{{ perfil.dias_restantes|pluralize }}).</p>
+    {% endif %}
+  </div>
+
+  <div class="grid grid-cols-2 gap-space-sm mt-space-sm">
+    <div class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col justify-between shadow-sm">
+      <div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary">Pedidos</span><span class="material-symbols-outlined text-sm">receipt_long</span></div>
+      <div class="font-headline-md text-headline-md font-bold text-primary mt-space-xs">{{ pedidos|length }}</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col justify-between shadow-sm">
+      <div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary">Gasto total</span><span class="material-symbols-outlined text-sm">payments</span></div>
+      <div class="font-headline-md text-headline-md font-bold text-primary mt-space-xs">${{ gasto_total|floatformat:0 }}</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col justify-between shadow-sm">
+      <div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary">Mensajes enviados</span><span class="material-symbols-outlined text-sm">forum</span></div>
+      <div class="font-headline-md text-headline-md font-bold text-primary mt-space-xs">{{ consultas|length }}</div>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col justify-between shadow-sm">
+      <div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary">Respuestas recibidas</span><span class="material-symbols-outlined text-sm">mark_chat_read</span></div>
+      <div class="font-headline-md text-headline-md font-bold text-primary mt-space-xs">{{ cantidad_respuestas }}</div>
+    </div>
+  </div>
+
+  <!-- Datos de la cuenta -->
+  <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm mt-space-md">
+    <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold">Datos de la cuenta</span>
+    <dl class="rp-datos">
+      <div><dt>Usuario</dt><dd>{{ cliente.username }}</dd></div>
+      <div><dt>Correo</dt><dd>{{ cliente.email|default:"No cargado" }}</dd></div>
+      <div><dt>Teléfono</dt><dd>{{ perfil.telefono|default:"No cargado" }}</dd></div>
+      <div><dt>Ciudad</dt><dd>{{ perfil.ciudad|default:"No cargada" }}</dd></div>
+      <div><dt>Dirección</dt><dd>{{ perfil.direccion|default:"No cargada" }}</dd></div>
+      <div><dt>Código postal</dt><dd>{{ perfil.codigo_postal|default:"No cargado" }}</dd></div>
+      <div><dt>Última actividad</dt><dd>{% if perfil.ultima_actividad %}{{ perfil.ultima_actividad|date:"d/m/Y H:i" }}{% else %}Sin conexión{% endif %}</dd></div>
+    </dl>
+  </div>
+
+  <!-- Carrito actual -->
+  <div class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm mt-space-md">
+    <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold">Carrito actual</span>
+    {% if items_carrito %}
+    <ul class="rp-items">
+      {% for item in items_carrito %}
+      <li><span>{{ item.cantidad }}× {{ item.variante.producto.nombre }} <small>(Talle {{ item.variante.talle }})</small></span><span>${{ item.subtotal|floatformat:0 }}</span></li>
+      {% endfor %}
+    </ul>
+    <div class="rp-total"><span>{{ items_carrito|length }} artículo{{ items_carrito|length|pluralize }}</span><strong>Total ${{ total_carrito|floatformat:0 }}</strong></div>
+    {% else %}
+    <p class="admin-empty">Sin artículos en el carrito.</p>
+    {% endif %}
+  </div>
+
+  <!-- Pedidos -->
+  <div class="flex flex-col gap-space-sm mt-space-md">
+    <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold px-space-xs">Pedidos</span>
+    {% for pedido in pedidos %}
+    <article class="flex flex-col gap-space-sm p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline-sm text-headline-sm text-primary font-bold font-mono">{{ pedido.codigo }}</span>
+          <span class="font-body-sm text-body-sm text-outline">{{ pedido.fecha|date:"d/m/Y" }} · {{ pedido.fecha|date:"H:i" }} hs</span>
+        </div>
+        <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold shrink-0">{{ pedido.get_estado_display }}</span>
+      </div>
+      <ul class="rp-items">
+        {% for detalle in pedido.detalles.all %}
+        <li><span>{{ detalle.cantidad }}× {{ detalle.nombre_producto }} <small>(Talle {{ detalle.talle }})</small></span><span>${{ detalle.subtotal|floatformat:0 }}</span></li>
+        {% endfor %}
+      </ul>
+      <div class="rp-total"><span>{{ pedido.metodo_pago }}</span><strong>Total ${{ pedido.total|floatformat:0 }}</strong></div>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Entrega: {{ pedido.direccion_envio }}</p>
+    </article>
+    {% empty %}
+    <p class="admin-empty">Este cliente todavía no hizo pedidos.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Mensajes que envió -->
+  <div class="flex flex-col gap-space-sm mt-space-md">
+    <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold px-space-xs">Mensajes que envió</span>
+    {% for consulta in consultas %}
+    <article class="flex flex-col gap-space-xs p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <span class="font-body-sm text-body-sm text-outline">{{ consulta.fecha|date:"d/m/Y" }} · {{ consulta.fecha|date:"H:i" }} hs</span>
+        {% if consulta.leido %}
+        <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant shrink-0">Leída</span>
+        {% else %}
+        <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold shrink-0">Nueva</span>
+        {% endif %}
+      </div>
+      <p class="font-body-md text-body-md text-primary leading-relaxed rp-texto">{{ consulta.mensaje|linebreaksbr }}</p>
+      {% for respuesta in consulta.respuestas.all %}
+      <div class="rp-burbuja">
+        <p>{{ respuesta.mensaje|linebreaksbr }}</p>
+        <small>Respuesta del {{ respuesta.fecha|date:"d/m/Y H:i" }} · {% if respuesta.leida %}La vio en su perfil{% else %}Enviada por correo{% endif %}</small>
+      </div>
+      {% endfor %}
+      <div class="flex items-center justify-end">
+        <a class="admin-btn-secondary flex items-center gap-1 text-sm" href="{% url 'administrador:consultas' %}"><span class="material-symbols-outlined text-base">forum</span>Ir a consultas</a>
+      </div>
+    </article>
+    {% empty %}
+    <p class="admin-empty">No envió mensajes desde el formulario de contacto{% if not cliente.email %} (la cuenta no tiene correo){% endif %}.</p>
+    {% endfor %}
+  </div>
+
+  {% if intentos %}
+  <!-- Compras que no se concretaron -->
+  <div class="flex flex-col gap-space-sm mt-space-md">
+    <span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold px-space-xs">Compras no concretadas</span>
+    <div class="flex flex-col gap-space-xs p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+      <ul class="rp-items">
+        {% for intento in intentos %}
+        <li><span>{{ intento.codigo }} · {{ intento.get_tipo_display }} <small>({{ intento.fecha|date:"d/m/Y" }})</small></span><span>${{ intento.valor|floatformat:0 }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

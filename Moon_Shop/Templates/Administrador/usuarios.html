@@ -1,0 +1,45 @@
+{% extends "Administrador/panel.html" %}
+{% block vista %}usuarios{% endblock %}
+{% block titulo_vista %}Usuarios{% endblock %}
+{% block contenido %}
+<!-- ===== Vista: Usuarios ===== -->
+<section class="flex flex-col w-full px-margin-mobile pb-20" id="view-usuarios">
+<div class="flex items-center justify-between">
+<div class="flex flex-col py-space-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight font-bold">Usuarios</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gestión de clientas y carritos activos</span>
+</div>
+{% include 'Administrador/includes/usuarios/abrir_formulario_usuario.html' %}
+</div>
+<div class="flex flex-col gap-space-sm mt-space-sm">
+{% include 'Administrador/includes/usuarios/buscar_usuarios.html' %}
+{% include 'Administrador/includes/usuarios/filtrar_usuarios.html' %}
+</div>
+{% include 'Administrador/includes/usuarios/resumen_carritos.html' %}
+<div class="flex flex-col gap-space-md mt-space-md" id="userList">
+{% for perfil in usuarios_reales %}
+{% with cliente=perfil.usuario %}
+<div class="flex flex-col p-space-md rounded-2xl bg-surface-container-lowest shadow-sm transition-all" data-user-card data-user-id="{{ cliente.pk }}" data-user-email="{{ cliente.email }}" data-user-status="{% if perfil.esta_activo %}active{% else %}inactive{% endif %}" data-user-cart="{% if cliente.carrito.items.exists %}true{% else %}false{% endif %}">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-[#f7dce6] text-[#884563] flex items-center justify-center font-bold">{{ cliente.first_name|default:cliente.username|first|upper }}</div>
+<div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-primary font-bold truncate">{{ cliente.get_full_name|default:cliente.username }}</span><span class="font-label-sm text-label-sm text-on-surface-variant font-mono">#{{ cliente.pk }}</span></div><span class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ cliente.email }}</span><span class="font-body-sm text-body-sm text-outline mt-0.5">Registrada: {{ cliente.date_joined|date:"d M Y" }}</span></div></div>
+<div class="flex items-center gap-2"><a aria-label="Ver cuenta de {{ cliente.get_full_name|default:cliente.username }}" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-secondary-container transition-all" href="{% url 'administrador:usuario_detalle' cliente.pk %}" title="Ver cuenta"><span class="material-symbols-outlined text-lg">person_search</span></a><button aria-label="Eliminar usuario {{ cliente.get_full_name|default:cliente.username }}" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container transition-all" data-on-click="requestDeleteUser" data-user-delete-url="{% url 'administrador:usuario_eliminar' cliente.pk %}" type="button"><span class="material-symbols-outlined text-lg">delete</span></button></div>
+</div>
+{% with items=cliente.carrito.items.all %}
+<div class="mt-space-md p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-2">
+{% if items %}
+<div class="flex items-center justify-between"><div class="flex items-center gap-1.5 text-on-secondary-container"><span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Carrito activo ({{ cliente.carrito.total_articulos }} artículos)</span></div><button class="font-label-sm text-label-sm text-primary font-bold underline flex items-center gap-0.5" data-on-click="showUserCart" type="button">Ver carrito</button></div>
+<div class="flex items-center gap-2 pt-1 overflow-x-auto">{% for item in items %}<div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-lowest"><span class="font-body-sm text-body-sm text-primary font-medium truncate max-w-[120px]">{{ item.variante.producto.nombre }}</span><span class="font-label-sm text-label-sm text-on-surface-variant font-bold">${{ item.subtotal|floatformat:0 }}</span></div>{% endfor %}</div>
+{% else %}
+<div class="flex items-center gap-2 text-outline"><span class="material-symbols-outlined text-sm">remove_shopping_cart</span><span class="font-body-sm text-body-sm">Sin artículos en carrito</span></div>
+{% endif %}
+</div>
+{% endwith %}
+</div>
+{% endwith %}
+{% endfor %}
+</div>
+{% include 'Administrador/includes/usuarios/crear_actualizar_usuario.html' %}
+{% include 'Administrador/includes/usuarios/confirmar_eliminacion_usuario.html' %}
+</section>
+{% endblock %}

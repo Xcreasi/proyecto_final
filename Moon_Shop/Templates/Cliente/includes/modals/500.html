@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Shop - Error del servidor</title>
+<link rel="icon" type="image/x-icon" href="{% static 'Cliente/img/favico.ico' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'Cliente/styles.css' %}">
+</head>
+<body>
+<!-- Esta página es independiente a propósito: si el error viene de la base de datos o de otra plantilla, no puede depender de ellas. -->
+<main class="error-wrap">
+  <a class="error-brand" href="/cliente/">Moon Shop</a>
+  <p class="error-code">500</p>
+  <h1 class="error-title">Algo salió mal de nuestro lado</h1>
+  <p class="error-text">Tuvimos un problema inesperado. Probá de nuevo en unos minutos.</p>
+  <div class="error-actions">
+    <a class="moon-auth-submit" href="/cliente/">Volver al inicio</a>
+  </div>
+</main>
+</body>
+</html>

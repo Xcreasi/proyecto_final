@@ -1,0 +1,44 @@
+{% if mostrar_boton %}
+<button type="button" class="perfil-action is-active" data-perfil-panel="datos">
+  <span class="material-symbols-outlined">person</span>Datos personales
+</button>
+{% else %}
+<section class="perfil-panel is-open" id="perfil-panel-datos">
+  <div class="perfil-panel-head">
+    <h2>Datos personales</h2>
+    <button type="button" class="moon-btn-secondary perfil-edit-btn" id="perfil-edit-btn">
+      <span class="material-symbols-outlined">edit</span>Editar datos
+    </button>
+  </div>
+
+  <!-- Vista de solo lectura -->
+  <dl class="perfil-datos" id="perfil-datos-view">
+    <div><dt>Nombre de usuario</dt><dd>{{ perfil.nombre_usuario }}</dd></div>
+    <div><dt>Correo afiliado a la cuenta</dt><dd>{{ perfil.correo|default:"No cargado" }}</dd></div>
+    <div><dt>Teléfono</dt><dd id="perfil-view-telefono">{{ perfil.telefono|default:"No cargado" }}</dd></div>
+    <div><dt>Ciudad</dt><dd id="perfil-view-ciudad">{{ perfil.ciudad|default:"No cargada" }}</dd></div>
+    <div><dt>Dirección</dt><dd id="perfil-view-direccion">{{ perfil.direccion|default:"No cargada" }}</dd></div>
+  </dl>
+
+  <!-- Formulario de edición (oculto hasta tocar "Editar datos") -->
+  <form id="perfil-datos-form" class="moon-auth-form perfil-datos-form" hidden novalidate>
+    <label for="perfil-edit-telefono">Teléfono</label>
+    <input id="perfil-edit-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="{{ perfil.telefono|default:'' }}" placeholder="Ej: 11 2345 6789">
+
+    <label for="perfil-edit-ciudad">Ciudad</label>
+    <input id="perfil-edit-ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="40" value="{{ perfil.ciudad|default:'' }}">
+
+    <label for="perfil-edit-direccion">Dirección</label>
+    <input id="perfil-edit-direccion" name="direccion" type="text" autocomplete="street-address" maxlength="80" value="{{ perfil.direccion|default:'' }}" placeholder="Calle, número, piso/depto">
+
+    <p class="moon-auth-message" id="perfil-datos-message" role="status"></p>
+
+    <div class="perfil-datos-actions">
+      <button type="button" class="moon-btn-secondary" id="perfil-edit-cancel">Cancelar</button>
+      <button type="submit" class="moon-btn-primary" id="perfil-edit-save">
+        <span class="material-symbols-outlined">check</span>Guardar cambios
+      </button>
+    </div>
+  </form>
+</section>
+{% endif %}

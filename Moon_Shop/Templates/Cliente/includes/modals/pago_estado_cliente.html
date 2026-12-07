@@ -1,0 +1,53 @@
+<!-- ===== MODAL: RESULTADO DEL PAGO (confirmado / pendiente / rechazado / error) =====
+     Un solo overlay con cuatro vistas. Se muestra una a la vez con mostrarEstadoPago(estado, datos). -->
+<div id="moon-pago-estado-overlay" class="moon-auth-overlay" aria-hidden="true">
+  <section class="moon-auth-modal" role="alertdialog" aria-modal="true">
+    <button type="button" class="moon-auth-close" data-co-close aria-label="Cerrar">✕</button>
+
+    <div class="moon-auth-stage">
+
+      <!-- Pedido confirmado -->
+      <div data-estado="exito" hidden>
+        <div class="moon-pay-done-icon"><span class="material-symbols-outlined">check</span></div>
+        <h2 class="moon-co-title" id="moon-pago-exito-title">¡Pedido confirmado!</h2>
+        <p class="moon-co-sub">Tu pedido <strong id="moon-pago-codigo"></strong> quedó registrado. Te lo vamos a preparar enseguida.</p>
+        <a class="moon-auth-submit moon-pay-done-link" href="{% url 'perfil' %}#pedidos">Ver mis pedidos</a>
+        <button type="button" class="moon-auth-register-link" data-co-close>Seguir comprando</button>
+      </div>
+
+      <!-- Pago pendiente -->
+      <div data-estado="pendiente" hidden>
+        <div class="moon-session-icon moon-session-icon-warn"><span class="material-symbols-outlined">schedule</span></div>
+        <h2 class="moon-co-title" id="moon-pago-pendiente-title">Pago pendiente</h2>
+        <p class="moon-co-sub">
+          Estamos esperando la confirmación de tu pago para el pedido <strong id="moon-pago-pendiente-codigo"></strong>.
+          Apenas se acredite, empezamos a prepararlo.
+        </p>
+        <a class="moon-auth-submit moon-pay-done-link" href="{% url 'perfil' %}#pedidos">Ver mis pedidos</a>
+        <button type="button" class="moon-auth-register-link" data-co-close>Cerrar</button>
+      </div>
+
+      <!-- Pago rechazado -->
+      <div data-estado="rechazado" hidden>
+        <div class="moon-session-icon moon-session-icon-danger"><span class="material-symbols-outlined">credit_card_off</span></div>
+        <h2 class="moon-co-title" id="moon-pago-rechazado-title">Pago rechazado</h2>
+        <p class="moon-co-sub" id="moon-pago-rechazado-motivo">El medio de pago no aprobó la operación. No se realizó ningún cobro.</p>
+        <button type="button" class="moon-auth-submit" id="moon-pago-rechazado-reintentar">Probar con otro medio de pago</button>
+        <button type="button" class="moon-auth-register-link" data-co-close>Cancelar</button>
+      </div>
+
+      <!-- Error al procesar el pago -->
+      <div data-estado="error" hidden>
+        <div class="moon-session-icon moon-session-icon-warn"><span class="material-symbols-outlined">wifi_off</span></div>
+        <h2 class="moon-co-title" id="moon-pago-error-title">No pudimos procesar el pago</h2>
+        <p class="moon-co-sub">
+          Hubo un problema de conexión o del servidor. Si el problema sigue,
+          revisá tus pedidos antes de volver a intentar, por si el pedido se registró.
+        </p>
+        <button type="button" class="moon-auth-submit" id="moon-pago-error-reintentar">Reintentar</button>
+        <a class="moon-auth-register-link" href="{% url 'perfil' %}#pedidos">Ver mis pedidos</a>
+      </div>
+
+    </div>
+  </section>
+</div>
