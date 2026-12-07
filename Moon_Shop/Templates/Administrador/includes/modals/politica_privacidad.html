@@ -1,0 +1,187 @@
+{% extends layout_base %}
+
+{% block title %}Moon Shop - Política de Privacidad{% endblock title %}
+
+{% block vista %}legal{% endblock %}
+{% block titulo_vista %}Política de Privacidad{% endblock %}
+
+{% block contenido %}
+<!-- ===== PÁGINA: POLÍTICA DE PRIVACIDAD ===== -->
+<style>
+  .moon-legal h2{font-size:22px;font-weight:600;color:#1f1a1a;margin:0 0 14px;letter-spacing:-.01em}
+  .moon-legal h3{font-size:16px;font-weight:600;color:#1f1a1a;margin:20px 0 8px}
+  .moon-legal p,.moon-legal li{font-size:15px;line-height:1.7;color:#4e4444}
+  .moon-legal p+p{margin-top:12px}
+  .moon-legal ul{list-style:disc;padding-left:22px;margin:10px 0}
+  .moon-legal li{margin:6px 0}
+  .moon-legal a.moon-legal-link{color:#1f1a1a;text-decoration:underline;text-underline-offset:3px}
+  .moon-legal a.moon-legal-link:hover{opacity:.7}
+  .moon-legal-toc a{display:block;padding:7px 12px;border-radius:12px;font-size:14px;color:#4e4444;text-decoration:none;transition:background .2s}
+  .moon-legal-toc a:hover{background:#f4dada}
+  .moon-legal-pending{background:#fff3c4;border-radius:6px;padding:0 5px;font-weight:600;color:#5c4a00}
+  .moon-legal section{scroll-margin-top:110px}
+</style>
+<div class="page{% if es_admin %} moon-legal-page{% endif %}" id="privacidad">
+<main class="flex-grow pt-[88px] bg-[#f4dada]">
+
+  <!-- Encabezado -->
+  <section class="max-w-[1120px] mx-auto px-5 md:px-10 pt-12 md:pt-16 pb-8">
+    {% if es_admin %}<a class="moon-legal-volver" href="{% url 'administrador:panel' %}"><span class="material-symbols-outlined" style="font-size:18px">arrow_back</span>Volver al panel</a>{% endif %}
+    <span class="uppercase tracking-widest text-[12px] text-[#4e4444]">Legales</span>
+    <h1 class="text-[40px] md:text-[56px] leading-[1.05] tracking-tight text-[#1f1a1a] font-semibold mt-3">Política de Privacidad</h1>
+    <p class="mt-5 max-w-2xl text-[16px] leading-relaxed text-[#4e4444]">
+      En Moon Shop cuidamos tus datos personales. Acá te contamos qué datos recopilamos, para qué los usamos, con quién los compartimos y cómo podés ejercer tus derechos, de acuerdo con la Ley N.º 25.326 de Protección de los Datos Personales de la República Argentina.
+    </p>
+    <p class="mt-3 text-[13px] text-[#4e4444]">Última actualización: 4 de diciembre de 2026</p>
+  </section>
+
+  <section class="max-w-[1120px] mx-auto px-5 md:px-10 pb-20 grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-8 items-start">
+
+    <!-- Índice -->
+    <aside class="moon-legal-toc lg:sticky lg:top-[108px] bg-white rounded-[24px] p-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+      <p class="px-3 pb-2 pt-1 text-[12px] uppercase tracking-widest text-[#4e4444]">En esta página</p>
+      <a href="#responsable">1. Responsable de los datos</a>
+      <a href="#datos">2. Datos que recopilamos</a>
+      <a href="#consentimiento">3. Consentimiento informado</a>
+      <a href="#finalidad">4. Finalidad de uso</a>
+      <a href="#destinatarios">5. Con quién compartimos datos</a>
+      <a href="#pagos">6. Datos de pago</a>
+      <a href="#conservacion">7. Conservación y baja</a>
+      <a href="#seguridad">8. Seguridad y confidencialidad</a>
+      <a href="#arco">9. Derechos ARCO</a>
+      <a href="#aaip">10. Autoridad de control</a>
+      <a href="#cookies">11. Cookies y menores</a>
+      <a href="#cambios">12. Cambios y contacto</a>
+    </aside>
+
+    <!-- Contenido -->
+    <div class="moon-legal space-y-6">
+
+      <section id="responsable" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>1. Responsable de los datos</h2>
+        <p>El responsable del tratamiento de tus datos personales es <strong>Moon Shop</strong>, local de indumentaria con venta online (en adelante, "Moon Shop", "nosotros").</p>
+        <ul>
+          <li>Titular: <span class="moon-legal-pending">Moon Shop --- Proyecto académico, sin CUIT</span></li>
+          <li>Domicilio: <span class="moon-legal-pending">direccion de ejemplo: Belgrano 141, B1708 Morón, Provincia de Buenos Aires (la del mapa)</span></li>
+          <li>Correo de contacto: <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a></li>
+          <li>WhatsApp (ejemplo): +54 11 5555 0412</li>
+          <li>Inscripción de la base de datos ante la Agencia de Acceso a la Información Pública: <span class="moon-legal-pending">en trámite</span></li>
+        </ul>
+      </section>
+
+      <section id="datos" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>2. Datos que recopilamos</h2>
+        <p>Solo pedimos los datos que necesitamos para que puedas comprar y recibir tus pedidos:</p>
+        <ul>
+          <li><strong>Datos de tu cuenta:</strong> nombre, nombre de usuario, correo electrónico y contraseña (que se guarda cifrada, nunca en texto plano).</li>
+          <li><strong>Datos de contacto y entrega:</strong> teléfono, dirección, ciudad y código postal.</li>
+          <li><strong>Datos de tus compras:</strong> productos, talles y colores elegidos, carrito, historial de pedidos, importes, estado del pedido y método de pago utilizado.</li>
+          <li><strong>Datos de pago:</strong> únicamente el método elegido y, si pagás con tarjeta, los últimos 4 dígitos (ver sección 6).</li>
+          <li><strong>Datos de uso:</strong> información técnica básica de tu sesión, como la última actividad dentro del sitio.</li>
+        </ul>
+        <p>Los campos obligatorios están indicados en cada formulario. Si no los completás, no vamos a poder registrar tu cuenta ni procesar tu pedido.</p>
+      </section>
+
+      <section id="consentimiento" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>3. Consentimiento informado (Arts. 5 y 6, Ley 25.326)</h2>
+        <p>De acuerdo con el <strong>Art. 5</strong> de la Ley 25.326, el tratamiento de tus datos personales requiere tu <strong>consentimiento libre, expreso e informado</strong>. Al registrarte, completar tus datos de entrega o confirmar un pedido, aceptás de forma expresa que Moon Shop trate tus datos en los términos de esta Política.</p>
+        <p>En cumplimiento del <strong>Art. 6</strong>, antes de recabar tus datos te informamos de manera expresa y clara:</p>
+        <ul>
+          <li><strong>La finalidad</strong> para la que se usan tus datos (sección 4) y quiénes pueden ser sus <strong>destinatarios</strong> (sección 5).</li>
+          <li><strong>La existencia de una base de datos</strong> a nombre de Moon Shop y la identidad y el domicilio de su responsable (sección 1).</li>
+          <li><strong>El carácter obligatorio o facultativo</strong> de los datos que se piden: los marcados como obligatorios son necesarios para operar tu cuenta y tus pedidos.</li>
+          <li><strong>Las consecuencias</strong> de proporcionar los datos, de negarte a hacerlo o de brindarlos de forma inexacta: no podríamos concretar ni entregar tu compra.</li>
+          <li><strong>Tu posibilidad de ejercer los derechos</strong> de acceso, rectificación y supresión (sección 9).</li>
+        </ul>
+        <p>Cuando los datos derivan de la relación de compra y resultan necesarios para cumplirla (por ejemplo, tu dirección para enviarte el pedido), su tratamiento está amparado por el Art. 5, inc. 2 de la ley. Aun así, siempre te informamos qué hacemos con ellos.</p>
+        <p>Podés retirar tu consentimiento en cualquier momento eliminando tu cuenta desde la sección Perfil o escribiéndonos. El retiro no afecta los tratamientos ya realizados ni los datos que debamos conservar por obligación legal. Si en el futuro quisiéramos usar tus datos para enviarte novedades o promociones, vamos a pedirte un consentimiento aparte y podrás revocarlo cuando quieras.</p>
+      </section>
+
+      <section id="finalidad" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>4. Finalidad de uso de tus datos</h2>
+        <p>Usamos tus datos <strong>únicamente</strong> para las siguientes finalidades, vinculadas a tu compra y a la entrega:</p>
+        <ul>
+          <li>Crear y administrar tu cuenta, y mantener tu carrito y tu historial de pedidos.</li>
+          <li>Registrar, confirmar y gestionar tus pedidos, y verificar el pago.</li>
+          <li>Preparar tu compra, coordinar el envío y entregarla en la dirección que indicaste.</li>
+          <li>Informarte sobre el estado del pedido (pendiente, enviado, entregado o cancelado) y avisarte ante cualquier novedad.</li>
+          <li>Atender consultas, cancelaciones, cambios, devoluciones y reclamos.</li>
+          <li>Administrar el stock y generar comprobantes y registros contables.</li>
+          <li>Prevenir fraudes y proteger la seguridad de las cuentas y del sitio.</li>
+          <li>Cumplir obligaciones legales, impositivas y de defensa del consumidor.</li>
+        </ul>
+        <p>No usamos tus datos para finalidades distintas o incompatibles con estas, ni los vendemos a terceros.</p>
+      </section>
+
+      <section id="destinatarios" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>5. Con quién compartimos tus datos</h2>
+        <p>Solo compartimos los datos estrictamente necesarios con quienes nos ayudan a completar tu compra:</p>
+        <ul>
+          <li><strong>Procesadores de pago</strong> (como Mercado Pago o entidades emisoras de tarjetas), para procesar y validar el cobro.</li>
+          <li><strong>Servicios de correo o logística</strong>, que reciben nombre, dirección y teléfono para entregar tu pedido.</li>
+          <li><strong>Proveedores de servicios técnicos</strong> (alojamiento y mantenimiento del sitio), que actúan bajo nuestras instrucciones y con deber de confidencialidad.</li>
+          <li><strong>Autoridades públicas</strong>, cuando una norma o una orden judicial o administrativa lo exija.</li>
+        </ul>
+        <p>Si alguno de estos proveedores almacena datos fuera de la Argentina, la transferencia se realiza conforme al Art. 12 de la Ley 25.326, hacia países con niveles de protección adecuados o con garantías contractuales equivalentes.</p>
+      </section>
+
+      <section id="pagos" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>6. Datos de pago</h2>
+        <p>Moon Shop <strong>no almacena</strong> el número completo de tu tarjeta ni su código de seguridad. De tu pago solo conservamos el método elegido (débito, crédito o Mercado Pago) y, cuando corresponde, los <strong>últimos 4 dígitos</strong> de la tarjeta, para que puedas identificar la operación en tu historial.</p>
+      </section>
+
+      <section id="conservacion" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>7. Conservación y baja de la cuenta</h2>
+        <p>Conservamos tus datos mientras tu cuenta esté activa y mientras sean necesarios para las finalidades indicadas. Cuando dejan de serlo, los suprimimos.</p>
+        <p>Podés eliminar tu cuenta desde <strong>Perfil</strong>. La eliminación se hace efectiva <strong>7 días después de confirmarla</strong>; durante ese plazo podés cancelarla desde el mismo lugar y tu cuenta sigue como estaba. Pasado el plazo, tus datos personales de cuenta se eliminan.</p>
+        <p>Podemos conservar la información mínima de pedidos ya realizados (comprobantes, importes, datos de entrega) durante el tiempo que exijan las normas comerciales, impositivas y de defensa del consumidor, o para la defensa ante reclamos.</p>
+      </section>
+
+      <section id="seguridad" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>8. Seguridad y confidencialidad</h2>
+        <p>Aplicamos medidas técnicas y organizativas razonables para proteger tus datos contra acceso no autorizado, pérdida o alteración (Art. 9 de la Ley 25.326): contraseñas cifradas, control de acceso a los datos de clientes y acceso del panel de administración limitado a personal autorizado.</p>
+        <p>Quienes acceden a tus datos están obligados a guardar confidencialidad (Art. 10). Ningún sistema es infalible: te pedimos que cuides tu contraseña y que cierres sesión si usás un dispositivo compartido.</p>
+      </section>
+
+      <section id="arco" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>9. Tus derechos ARCO (Arts. 14 y 16, Ley 25.326)</h2>
+        <p>Tenés derecho a Acceder, Rectificar, Cancelar y Oponerte al tratamiento de tus datos personales. En la Ley 25.326 se ejercen así:</p>
+
+        <h3>Derecho de acceso (Art. 14)</h3>
+        <p>Podés solicitar información sobre tus datos personales incluidos en nuestra base. Te respondemos dentro de los <strong>10 días corridos</strong> de recibida la solicitud. El ejercicio de este derecho es <strong>gratuito</strong> y puede repetirse a intervalos no inferiores a seis meses, salvo que acredites un interés legítimo.</p>
+
+        <h3>Derecho de rectificación, actualización y supresión (Art. 16)</h3>
+        <p>Podés pedir que corrijamos datos erróneos, los actualicemos o los eliminemos cuando corresponda (lo que incluye tu derecho de cancelación y oposición). Debemos proceder dentro de los <strong>5 días hábiles</strong> de recibido el reclamo. El ejercicio también es gratuito.</p>
+
+        <h3>Cómo ejercerlos</h3>
+        <ul>
+          <li><strong>Desde tu cuenta:</strong> podés ver y modificar tus datos de contacto y entrega, y eliminar tu cuenta, desde la sección Perfil.</li>
+          <li><strong>Por correo:</strong> escribinos a <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a> indicando "Ejercicio de derechos – Datos personales", tu nombre completo, el correo con el que te registraste y qué derecho querés ejercer. Podemos pedirte que acredites tu identidad.</li>
+        </ul>
+        <p>La supresión no procede cuando exista una obligación legal de conservar los datos o cuando puedan causar perjuicios a derechos o intereses legítimos de terceros.</p>
+      </section>
+
+      <section id="aaip" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>10. Autoridad de control: Agencia de Acceso a la Información Pública</h2>
+        <p>La <strong>Agencia de Acceso a la Información Pública (AAIP)</strong>, en su carácter de Órgano de Control de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos que se interpongan con relación al incumplimiento de las normas sobre protección de datos personales.</p>
+        <p>Si considerás que tus derechos no fueron respetados, podés presentar tu reclamo ante la AAIP. Más información en <a class="moon-legal-link" href="https://www.argentina.gob.ar/aaip" target="_blank" rel="noopener noreferrer">argentina.gob.ar/aaip</a>.</p>
+      </section>
+
+      <section id="cookies" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>11. Cookies y menores de edad</h2>
+        <p><strong>Cookies:</strong> usamos cookies técnicas necesarias para mantener tu sesión iniciada y proteger los formularios del sitio. No usamos cookies publicitarias propias. Podés bloquearlas desde tu navegador, aunque el inicio de sesión y la compra podrían dejar de funcionar.</p>
+        <p><strong>Menores:</strong> el sitio está dirigido a personas mayores de 18 años. Si sos menor, solo podés comprar con la intervención de tu madre, padre o representante legal. Si detectamos datos de menores cargados sin autorización, los eliminamos.</p>
+      </section>
+
+      <section id="cambios" class="bg-white rounded-[24px] p-7 md:p-9 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+        <h2>12. Cambios y contacto</h2>
+        <p>Podemos actualizar esta Política para reflejar cambios en el sitio o en la normativa. Publicaremos la versión vigente en esta página con su fecha de actualización, y si el cambio es importante te lo vamos a avisar.</p>
+        <p>Para consultas sobre privacidad escribinos a <a class="moon-legal-link" href="mailto:luca.program919@gmail.com">luca.program919@gmail.com</a> o por WhatsApp (ejemplo: +54 11 5555 0412).</p>
+        <p class="pt-2">Ver también: <a class="moon-legal-link" href="{% url 'terminos_condiciones' %}">Términos y Condiciones</a></p>
+      </section>
+
+    </div>
+  </section>
+</main>
+</div>
+{% endblock contenido %}

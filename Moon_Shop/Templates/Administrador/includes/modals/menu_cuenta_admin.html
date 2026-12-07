@@ -1,0 +1,66 @@
+<style>
+#admin-account-modal.acm-overlay { background: rgba(72,35,52,.35); }
+#admin-account-modal .acm-card { background: #f7d9dc; border: 1px solid #ebc9cd; box-shadow: 0 20px 60px rgba(87,37,59,.28); }
+#admin-account-modal .acm-divider { border-color: #ebc9cd; }
+#admin-account-modal .acm-avatar { background: #a0606b; color: #fff; }
+#admin-account-modal .acm-name { color: #4f3a3f; }
+#admin-account-modal .acm-sub { color: #7d666b; }
+#admin-account-modal .acm-close { background: #fbe9ea; color: #5a4146; }
+#admin-account-modal .acm-close:hover { background: #fff3f3; }
+#admin-account-modal .acm-option:hover { background: #fcebec; }
+#admin-account-modal .acm-option-icon { background: #fcebec; color: #a0606b; }
+#admin-account-modal .acm-option:hover .acm-option-icon { background: #fff3f3; }
+#admin-account-modal .acm-option-danger:hover { background: #8f525e; }
+#admin-account-modal .acm-option-danger:hover .text-error { color: #fff; }
+#admin-account-modal .acm-option-danger:hover .acm-sub { color: rgba(255,255,255,.82); }
+#admin-account-modal .acm-option-danger .acm-option-icon { background: rgba(255,218,214,.7); color: #ba1a1a; }
+#admin-account-modal .acm-option-danger:hover .acm-option-icon { background: #a0606b; color: #fff; }
+#admin-account-modal .acm-cancel { background: #fbe9ea; color: #6b5459; }
+#admin-account-modal .acm-cancel:hover { background: #fff3f3; }
+</style>
+<div class="acm-overlay hidden fixed inset-0 z-50 items-start justify-end p-4 pt-16 backdrop-blur-sm transition-all" id="admin-account-modal" data-on-click="backdropClose" data-arg="admin-account-modal">
+<div class="acm-card w-full max-w-xs rounded-2xl overflow-hidden transform transition-all p-4 flex flex-col gap-3 text-left duration-150">
+<div class="acm-divider flex items-center justify-between border-b pb-3">
+<div class="flex items-center gap-2.5">
+<div class="acm-avatar w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-sm">
+<span>{{ request.user.username|first|upper }}</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="acm-name text-xs font-bold">{{ request.user.get_full_name|default:request.user.username }}</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+</div>
+<span class="acm-sub text-[11px] font-medium">{{ request.user.email }}</span>
+</div>
+</div>
+<button class="acm-close w-7 h-7 rounded-full flex items-center justify-center transition-colors" data-on-click="closeModal" data-arg="admin-account-modal" type="button">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-1.5 py-1">
+<button class="acm-option w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left transition-colors" data-on-click="switchAccount" type="button">
+<span class="acm-option-icon w-7 h-7 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-base">switch_account</span>
+</span>
+<div class="flex flex-col flex-1">
+<span class="acm-name text-xs font-semibold">Iniciar con otra cuenta</span>
+<span class="acm-sub text-[10px]">Cambiar de usuario o boutique</span>
+</div>
+</button>
+<button class="acm-option acm-option-danger w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left transition-colors" data-on-click="logout" type="button">
+<span class="acm-option-icon w-7 h-7 rounded-full flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-base">logout</span>
+</span>
+<div class="flex flex-col flex-1">
+<span class="text-xs font-semibold text-error">Cerrar Sesión</span>
+<span class="acm-sub text-[10px]">Finalizar sesión de admin</span>
+</div>
+</button>
+</div>
+<div class="acm-divider pt-2 border-t flex justify-end">
+<button class="acm-cancel w-full py-1.5 px-3 rounded-full text-xs font-semibold transition-colors text-center" data-on-click="closeModal" data-arg="admin-account-modal" type="button">
+          Cancelar
+        </button>
+</div>
+</div>
+</div>

@@ -1,0 +1,33 @@
+{% if mostrar_mensajes %}
+<button type="button" class="moon-auth-back" id="moon-auth-back">
+  <span class="material-symbols-outlined">arrow_back</span> Volver
+</button>
+<span class="moon-auth-kicker" id="moon-auth-form-kicker">Cliente</span>
+<h2 id="moon-auth-form-title">Iniciar sesión</h2>
+<p id="moon-auth-form-description">Ingresá con los datos de tu cuenta.</p>
+
+<form id="moon-login-form" class="moon-auth-form" novalidate>
+  <label for="moon-login-username">Nombre de la cuenta</label>
+  <input id="moon-login-username" name="username" type="text" autocomplete="username" required>
+  <label for="moon-login-email">Correo electrónico</label>
+  <input id="moon-login-email" name="email" type="email" autocomplete="email" required>
+  <label for="moon-login-password">Contraseña</label>
+  <input id="moon-login-password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit" class="moon-auth-submit" id="moon-login-submit">Iniciar sesión</button>
+  <p class="moon-auth-message" id="moon-login-message" role="status"></p>
+</form>
+
+<button type="button" class="moon-auth-register-link" id="moon-register-open">
+  ¿No tenés cuenta? <strong>Crear cuenta</strong>
+</button>
+{% else %}
+<form class="auth-step" data-auth-step="cliente" data-on-submit="submitAuth" data-arg="cliente">
+<button class="auth-back" type="button" data-on-click="authStep" data-arg="choose"><span class="material-symbols-outlined">arrow_back</span>Volver</button>
+<div class="auth-eyebrow">Cliente</div><h2 class="auth-title">Iniciar sesión</h2><p class="auth-sub">Ingresá con los datos de tu cuenta.</p>
+<label class="auth-label" for="auth-cliente-name">Nombre de la cuenta</label><input class="auth-input" id="auth-cliente-name" name="name" type="text" autocomplete="username" required >
+<label class="auth-label" for="auth-cliente-email">Correo electrónico</label><input class="auth-input" id="auth-cliente-email" name="email" type="email" autocomplete="email" required >
+<label class="auth-label" for="auth-cliente-password">Contraseña</label><input class="auth-input" id="auth-cliente-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+<button class="auth-submit" type="submit">Iniciar sesión</button>
+<p class="auth-switch">¿No tenés cuenta? <button data-on-click="authStep" data-arg="crear" type="button">Crear cuenta</button></p>
+</form>
+{% endif %}

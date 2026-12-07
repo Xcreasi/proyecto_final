@@ -1,0 +1,69 @@
+{% extends "Cliente/index.html" %}
+
+{% block title %}Moon Shop - Tienda{% endblock title %}
+
+{% block contenido %}
+<div class="page" id="tienda">
+  <main class="flex-grow pt-28 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full bg-[#f4dada]">
+    <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+      <div>
+        <h1 class="font-headline-xl text-headline-xl mb-2 text-on-surface">Tienda</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant">Colección de temporada, diseñada para la comodidad.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 items-center">
+        {% include "Cliente/includes/tienda/buscador_cliente.html" %}
+        {% include "Cliente/includes/tienda/filtros_cliente.html" %}
+      </div>
+    </div>
+
+    <div id="tienda-grilla" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
+      {% for card in productos %}
+      {% with producto=card.producto %}
+      <article
+        data-variant-id="{{ card.variante.pk }}"
+        data-categoria="{{ producto.categoria.nombre|default:'' }}"
+        data-categoria-id="{{ producto.categoria_id|default:'' }}"
+        data-talles="{% for variante in producto.variantes.all %}{{ variante.talle }} {% endfor %}"
+        class="moon-product-card group flex flex-col bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/20 hover:shadow-md transition-shadow"
+      >
+        <div class="relative overflow-hidden rounded-xl aspect-[3/4] mb-5 bg-surface-container-low">
+          {% if producto.imagen %}
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+          {% else %}
+          <div class="w-full h-full flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-5xl">image</span></div>
+          {% endif %}
+          {% if producto.stock_calculado == 0 %}
+          <div class="absolute top-3 left-3 bg-surface-container-lowest text-error px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-widest shadow-sm">Agotado</div>
+          {% endif %}
+        </div>
+        <div class="text-center flex-grow flex flex-col justify-end">
+          {% if producto.categoria %}<p class="font-label-sm text-label-sm text-secondary mb-1">{{ producto.categoria.nombre }}</p>{% endif %}
+          <h3 class="font-label-md text-label-md text-on-surface mb-1">{{ producto.nombre }}</h3>
+          <p class="price font-body-md text-body-md text-on-surface-variant"><strong class="font-medium">${{ producto.precio|floatformat:0 }}</strong></p>
+          {% if producto.stock_calculado %}
+          {% include "Cliente/includes/tienda/talles_cliente.html" %}
+          <button class="moon-add-button mt-5 w-full py-2.5 bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm rounded-full hover:opacity-90 transition-opacity uppercase tracking-widest flex justify-center items-center gap-2" type="button">
+            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>Agregar al carrito
+          </button>
+          {% else %}
+          <button class="mt-5 w-full py-2.5 bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded-full uppercase tracking-widest" type="button" disabled>Sin stock</button>
+          {% endif %}
+        </div>
+      </article>
+      {% endwith %}
+      {% empty %}
+      <p class="text-center py-16 font-body-md text-body-md text-on-surface-variant">Todavía no hay productos en la tienda.</p>
+      {% endfor %}
+    </div>
+
+    {% if productos %}
+    <div id="tienda-vacio" class="moon-empty" style="display:none">
+      <span class="material-symbols-outlined">search_off</span>
+      <h3>No encontramos productos</h3>
+      <p>Probá con otra búsqueda o quitá algún filtro.</p>
+      <button type="button" class="moon-empty-btn" id="tienda-vacio-limpiar">Limpiar búsqueda y filtros</button>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock contenido %}
